@@ -8,6 +8,7 @@ The ConnectTheDots.IO project provides you with all the code and step-by-step in
 1. Microsoft Azure subscription ([free trial subscription](http://azure.microsoft.com/en-us/pricing/free-trial/)is sufficient)
 1. Access to the [Azure Streaming Analytics Preview](https://account.windowsazure.com/PreviewFeatures)
 1. Visual Studio 2013 – [Community Edition](http://www.visualstudio.com/downloads/download-visual-studio-vs)
+
 # Hardware:
 2. [Raspberry Pi B/B+](http://www.raspberrypi.org/products/model-b-plus/) with Internet access
 2. [Arduino Uno R3](http://arduino.cc/en/Main/ArduinoBoardUno)
