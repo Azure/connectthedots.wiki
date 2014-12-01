@@ -5,4 +5,4 @@ In a typical topology, sensors (here several Arduino Uno R3 boards with Arduino 
 ![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/Architecture.png)
 The ConnectTheDots.IO project provides you with all the code and step-by-step instructions to build and deploy such an end-to-end solution.
 
-If you want to try the project you will need to first look at the [prerequisites](https://github.com/MSOpenTech/connectthedots/wiki/Prerequisites) and then follow the [Step By Step](https://github.com/MSOpenTech/ConnectTheDots/Wiki/StepByStep)guide.
+If you want to try the project you will need to first look at the [prerequisites](https://github.com/MSOpenTech/connectthedots/wiki/Prerequisites) and then follow the [Step By Step](https://github.com/MSOpenTech/ConnectTheDots/Wiki/StepByStep) guide.
