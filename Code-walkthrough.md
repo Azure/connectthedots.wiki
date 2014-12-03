@@ -105,10 +105,11 @@ Most notable is the use of
 
 Refer to [Stream Analytics Query Language Reference](http://msdn.microsoft.com/en-us/library/dn834998.aspx) for more information on.
 
-Web Site
+# Web Site
 The Web Site consumes both device data and aggregated data from the Event Hubs. It caches all the data in memory for at least 10 minutes (which is possible given the small number of supported devices), to ensure that browser clients can efficiently reload the data they are displaying.
 
-The Web Site  (Azure\ConnectTheDotsWebSite) uses the Event Hub Processor Host (see here for an overview) to consume data from all Event Hub partitions. It uses the Checkpoint feature (PartitionContext.CheckPointAsync), to ensure it can re-read at least 10 minutes of data in the event that it restarts or crashes. It does so by only check pointing data that is at least 10 minutes old.
+The Web Site  (Azure\ConnectTheDotsWebSite) uses the [Event Hub Processor Host](http://msdn.microsoft.com/en-us/library/azure/microsoft.servicebus.messaging.eventprocessorhost.aspx) (see [here](http://msdn.microsoft.com/en-us/library/azure/dn789972.aspx) for an overview) to consume data from all Event Hub partitions. It uses the Checkpoint feature ([PartitionContext.CheckPointAsync](http://msdn.microsoft.com/en-us/library/azure/dn818720.aspx)), to ensure it can re-read at least 10 minutes of data in the event that it restarts or crashes. It does so by only check pointing data that is at least 10 minutes old.
+```c#
 …
 if (eventForNextCheckpoint != null
     && eventForNextCheckpoint.EnqueuedTimeUtc + bufferTimeInterval < now
@@ -117,23 +118,24 @@ if (eventForNextCheckpoint != null
     await context.CheckpointAsync(eventForNextCheckpoint);
     …
 }
-
+```
 [ Note that in addition the code checkpoints no more frequently than once every 5 seconds per partition, because checkpoints are relatively costly. ]
 
-The Event Hub Processor Host creates a WebSocketEventProcessor instance for each of the 8 partitions. 
+The Event Hub Processor Host creates a `WebSocketEventProcessor` instance for each of the 8 partitions. 
 
-Each WebSocketEventProcessor instance maintains its own cache of device messages (each message is a Dictionary of name/value pairs):
-
+Each `WebSocketEventProcessor` instance maintains its own cache of device messages (each message is a Dictionary of name/value pairs):
+```c#
 public List<IDictionary<string, object>> bufferedMessages …
-
-Note that the ProcessEventsAsync method gets invoked sequentially for each partition, so there is no risk of write contention on this list as data is received. However, access to the cache is protected via a lock as browser client threads will read from the cache when they first connect, i.e.
-
+```
+Note that the `ProcessEventsAsync` method gets invoked sequentially for each partition, so there is no risk of write contention on this list as data is received. However, access to the cache is protected via a lock as browser client threads will read from the cache when they first connect, i.e.
+```c#
 lock (bufferedMessages)
 {
     bufferedMessages.Add(messagePayload);
 }
+```
 And on the client thread side:
-
+```c#
 public static IEnumerable<IDictionary<string, object>> GetAllBufferedMessages()
 {
     var allMessages = new List<IDictionary<string, object>>();
@@ -149,9 +151,9 @@ public static IEnumerable<IDictionary<string, object>> GetAllBufferedMessages()
     }
     return allMessages;
 }
-
-The other part of the Web Site handles browser clients, primarily in the MyWebSocketHandler class in Azure\ConnectTheDotsWebSite\WebSocketHandler.cs. As clients connect, a MyWebSocketHandler instance is created:
-
+```
+The other part of the Web Site handles browser clients, primarily in the `MyWebSocketHandler` class in Azure\ConnectTheDotsWebSite\WebSocketHandler.cs. As clients connect, a `MyWebSocketHandler` instance is created:
+```c#
 public class WebSocketConnectController : ApiController
 {
     // GET api/<controller>
@@ -161,9 +163,9 @@ public class WebSocketConnectController : ApiController
         return Request.CreateResponse(HttpStatusCode.SwitchingProtocols);
     }
 }
-
-On first connect, the MyWebSocketHandler then returns any data from the device data cache:
-
+```
+On first connect, the `MyWebSocketHandler` then returns any data from the device data cache:
+```c#
 public override void OnOpen()
 {
    _clients.Add(this);
@@ -187,11 +189,11 @@ public void ResendDataToClient()
         }
     ));
 }
-
+```
 Note that it first indicates to the client that a bulk update is starting, so that clients can avoid refreshing the UI during initialization.
 
-Each client can indicate for which device it wants to receive live data. This selection is kept in MyWebSocketHandler.DeviceFilter:
-
+Each client can indicate for which device it wants to receive live data. This selection is kept in `MyWebSocketHandler.DeviceFilter`:
+```c#
 public override void OnMessage(string message)
 {
     try
@@ -222,9 +224,9 @@ public override void OnMessage(string message)
     }
     ResendDataToClient();
 }
-
+```
 The filter is applied here: 
-
+```c#
 public void SendFiltered(IDictionary<string, object> message)
 {
     if (   !message.ContainsKey("dspl")
@@ -236,9 +238,9 @@ public void SendFiltered(IDictionary<string, object> message)
         this.Send(JsonConvert.SerializeObject(message));
     }
 }
-
+```
 On the browser client, a chart and a table control handle most of the UI. Code in Azure\ConnectTheDotsWebSites\js\connectthedots.js receives the real-time data from the web site through the web socket, and applies it to the controls, i.e.
-
+```javascript
 websocket.onmessage = function (event)
 {
     try
@@ -281,8 +283,8 @@ websocket.onmessage = function (event)
         $('#messages').prepend('<div>Error processing message: ' + e.message + "</div>");
     }
 }
-
-Deployment Tool
+```
+# Deployment Tool
 The deployment tool (Azure\ConnectTheDotsDeploy\Program.cs) creates (some of) the Azure Resources that are needed for ConnectTheDots. To do so, it needs 
 a)	Management credentials to an Azure subscription (in the form of a management cert embedded in a .publishsettings file).
 b)	A unique name (prefix) to be used for the Azure resources.
