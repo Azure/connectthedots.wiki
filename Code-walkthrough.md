@@ -290,7 +290,7 @@ a)	Management credentials to an Azure subscription (in the form of a management 
 b)	A unique name (prefix) to be used for the Azure resources.
 
 It uses the Azure Management SDK and underlying REST APIs to create a Service Bus namespace, Event Hubs as well as SAS keys:
-
+```c#
 // Obtain management via .publishsettings file from https://manage.windowsazure.com/publishsettings/index?schemaversion=2.0
 var creds = new CertificateCloudCredentials(SubscriptionId, ManagementCertificate);
 
@@ -330,33 +330,34 @@ var stgMgmt = new StorageManagementClient(creds);
 var keyResponse = stgMgmt.StorageAccounts.GetKeys(StorageAccountName.ToLowerInvariant());
 …
 var storageKey = keyResponse.PrimaryKey;
-
+```
 The tool displays the most important credentials, and also adds them to the web.config file for the Web Site. The tool can be re-run in case of failure (it detects which resources already exist) as well as to retrieve credentials for an already existing set of resources.
-Troubleshooting tips:
+
+# Troubleshooting tips:
 Raspberry Pi:
 -	Diagnostics logs: tail /home/RaspberryPiGateway/RaspberryPiGateway.log
 -	You can run the gateway exe manually, i.e.
-
+```
 cd /home/pi/RaspberryPiGateway
 mono RaspberryPiGateway.exe -forever -deviceid C8CA5B13-A550-4FF0-B823-46D8A2640880 -devicename "R-PI 001" -address amqps://D1:xxxxxxxx@yyyyyyyy.servicebus.windows.net -target ehdevices -tracelevel information
-	
+```	
 Additional options: 
--	-tracelevel verbose: logs/shows more details
--	-tracelevel error: logs/shows only errors (use this if you plan to run your Gateway for a long time, otherwise your SD Card will fill up)
--	-serial <port>: use a different port than the default /dev/ttyACM0, i.e. -serial /dev/ttyACM1 (or -serial COM10 for use on Windows).
--	-frequency <milliseconds>: send data to the cloud at a different time interval. Default: 1000 (1 second). 
+    -	-**tracelevel verbose**: logs/shows more details
+    -	-**tracelevel error**: logs/shows only errors (use this if you plan to run your Gateway for a long time, otherwise your SD Card will fill up)
+    -	-**serial** `<port>`: use a different port than the default /dev/ttyACM0, i.e. -serial /dev/ttyACM1 (or -serial COM10 for use on Windows).
+    -	-**frequency** `<milliseconds>`: send data to the cloud at a different time interval. Default: 1000 (1 second). 
 
-If you want to “stress test” your Raspberry PI/network connection, uncomment “#define LOG_MESSAGE_RATE” Devices\RaspberryPIGateway\Program.cs and use –frequency 0 (you may also want to un-define the TRACE symbol in VS build options, or use -tracelevel error, or you may be measuring the speed of your SD Card). [ ad hoc observations: expect ~200-400 msg/s on a R-PI B+. EventHub will throttle at 1000 msg/s per partition. ].
+If you want to “stress test” your Raspberry PI/network connection, uncomment “`#define LOG_MESSAGE_RATE`” Devices\RaspberryPIGateway\Program.cs and use –frequency 0 (you may also want to un-define the TRACE symbol in VS build options, or use -tracelevel error, or you may be measuring the speed of your SD Card). [ ad hoc observations: expect ~200-400 msg/s on a R-PI B+. EventHub will throttle at 1000 msg/s per partition. ].
 
--	Make sure autorun.sh does not have Windows line endings (CR/LF). It will only run with Unix line endings (LF). See here for some tips.
--	To stop the gateway program: killall mono
-o	To see if it’s running: ps -C mono
+-	Make sure autorun.sh does not have Windows line endings (CR/LF). It will only run with Unix line endings (LF). See [here](http://www.microhowto.info/howto/convert_the_line_endings_in_a_text_file_from_unix_to_dos_format.html) for some tips.
+-	To stop the gateway program: `killall mono`
+    * To see if it’s running: `ps -C mono`
 
 Azure:
 -	Failure while running ConnectTheDotsCloudDeploy.exe or forgot to save device or management connection strings: Just rerun the tool. It will only create missing resources, and obtain connection strings.
 -	No data coming into browser: make sure WebSockets are enabled in Azure Web Services (see above).
--	Verify if data comes into Event Hub either from the devices or Azure Streaming Analytics: Use Service Bus Explorer, connect with the management connection string returned by ConnectTheDotsCloudDeploy.exe:
-
+-	Verify if data comes into Event Hub either from the devices or Azure Streaming Analytics: Use [Service Bus Explorer](https://code.msdn.microsoft.com/windowsazure/Service-Bus-Explorer-f2abca5a), connect with the management connection string returned by ConnectTheDotsCloudDeploy.exe:
+```
 D:\Source\Repos\connectthedots\Azure\ConnectTheDotsCloudDeploy\bin\Debug> 
 ConnectTheDotsCloudDeploy.exe –n ctdtest1 –ps d:\temporary\MarkusHMSDN.publishsettings
 Creating Service Bus namespace ctdtest1-ns in location Central US
@@ -365,6 +366,6 @@ Service Bus management connection string (i.e. for use in Service Bus Explorer):
 Endpoint=sb://ctdtest1-ns.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=zzzzzzz
 
 …
-
+```
 -	View web site trace logs: Server Explorer, Azure, Web Site, right-click on the site and click “View streaming logs”). You should see error and informational traces that can help you pinpoint issues.
 -	Run the web site locally (just hit “F5” in VS) and observe the debug output window for any error or informational traces [You can safely run locally even while you are running a site in the cloud. The local site uses different Event Hub consumer groups. ]
