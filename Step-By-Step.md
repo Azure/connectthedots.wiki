@@ -208,4 +208,5 @@ If you cover the shield, you will see an alert telling you the light is turned o
 
 ![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/WebSiteCapture.png)
 
-Now you are all done with this sample, you can check out additional things to try such as adding more devices, using multi-environment deployment, running without hardware or change the alert threshold. Read more in the Additional things to try section of the wiki.
+Now you are all done with this sample, you can check out additional things to try such as adding more devices, using multi-environment deployment, running without hardware or change the alert threshold. Read more in the [Things to try](https://github.com/MSOpenTech/connectthedots/wiki/Things-to-Try) section of the wiki.
+If you want to learn more about the source code running on the various devices and services, check out the [walkthrough section](https://github.com/MSOpenTech/connectthedots/wiki/Walkthrough-of-the-code) of the wiki.
