@@ -182,5 +182,27 @@ Sudo reboot
 * In the Arduino IDE open Devices\Arduino\WeathershieldJson.ino (it is modified from the original Spark fun sample to send data in JSON format) 
 * Compile and upload the Weather Shield sketch to the Arduino: File/Upload or Crtl-U or press the Right Arrow. 
 * Open the serial monitor (shift-ctrl-m). You should now see temperature and other data on the serial monitor. Note the format of the data being sent out the serial port of the Arduino – in the next section you’ll see the same data being read from the serial port of the Raspberry Pi:
+![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/ArduinoCOMCapture.png)
+* Disconnect the Arduino from your computer
 
+# Run Raspberry PI + Arduino
 
+* Plug Arduino’s USB cable into one of the Raspberry PI USB ports:
+![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/PiAndArduinoPhoto.jpg)
+
+Note/Tip: The R-PI in the picture uses a WIFI dongle instead of Ethernet. Look here for tips to configure your SSID/keys.
+* (Re-)start Raspberry PI
+
+If you look at the RaspberryPiGateway.Log file on the Raspberry, you will see the same JSON formatted data being read from the serial port o the Raspberry as you saw being sent from the serial port of the Arduino:
+```
+Parsed data from serial port as: 
+":0,"windgustmph_10m":0.0,"windgustdir_10m":0,"hmdt":44.9,"temp":73.1,"tempH":23.6,"rainin":0.0,"dailyrainin":0.0,"prss":100432.75,"batt":4.39,"lght":0.74}
+```
+Shortly later in the log file you will see “Message sent” meaning that same data was sent over AMQPS to Azure.
+
+You should now also see average temperature measurements showing up in the web browser every minute.
+
+If you select “All”, you should see raw readings from the device coming in every second.
+If the temperature exceeds 75 degrees (F), you should see an alert showing in the alerts table, once every 20 seconds while the temperature on any of the devices exceeds 75 degrees (F).
+If you cover the shield, you will see an alert telling you the light is turned off.
+![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/WebSiteCapture.png)
