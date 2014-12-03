@@ -88,22 +88,22 @@ There is no code required here (other than for creation of the Event Hubs, see d
 
 While it is possible to use a single Event Hub for both data, using two Event Hubs is simpler and more efficient: it avoids the need for filtering in the queries, and also allows for applications to only consume the reduced throughput alert/aggregate event streams rather than the high-volume raw data stream.
 
-Access to the Event Hubs is secured using SAS (Shared Access Signature) Keys. Given the small number of devices targeted in the sample, each device gets its own SAS key (called D1, … D4 respectively). (Note: Event Hubs only support a limited number of SAS keys. For larger number of devices, SAS Tokens should to be used).
+Access to the Event Hubs is secured using [SAS (Shared Access Signature)](http://msdn.microsoft.com/en-us/library/azure/dn789974.aspx) Keys. Given the small number of devices targeted in the sample, each device gets its own SAS key (called D1, … D4 respectively). (Note: Event Hubs only support a limited number of SAS keys. For larger number of devices, [SAS Tokens](http://msdn.microsoft.com/en-us/library/azure/dn789974.aspx) should to be used).
 Each consumer of Event Hub data also gets their own SAS key (called WebSite and StramingAnalytics).
 
-The device keys only have Send permission, the consumer key for the WebSite only has Listen permission (Streaming Analytics in the preview requires management permission).
+The device keys only have Send permission, the consumer key for the WebSite only has Listen permission (Streaming Analytics in the [preview](http://azure.microsoft.com/en-us/documentation/articles/stream-analytics-limitations/) requires management permission).
 
 Each Event Hub is created with 8 partitions (the minimum) and devices are implicitly assigned to a partition via the device id (as indicated by the Gateway via the x-opt-partition-key annotation, see code sample above).
 
-Azure Streaming Analytics Queries
+# Azure Streaming Analytics Queries
 Azure Streaming Analytics can natively consume data from Azure Event Hubs. Al that is needed it to configure the inputs and output (as described above).
 
 Two very simple queries (Azure\StreamingAnalyticsQueries) are used in this sample: One to generate aggregates across all connected devices (min, max, average temperature) and one to generate alerts if the temperature for any one of the devices exceeds a critical threshold (75 degrees F in this scenario).
 Most notable is the use of
--	the TIMESTAMP BY time expression, which indicates which of the fields in the JSON message carries time information and
--	the TumblingWindow(Minute, 1) group by statement, which aggregates the incoming data into consecutive 1 minute time windows.
+-	the `TIMESTAMP BY time` expression, which indicates which of the fields in the JSON message carries time information and
+-	the `TumblingWindow(Minute, 1)` group by statement, which aggregates the incoming data into consecutive 1 minute time windows.
 
-Refer to Stream Analytics Query Language Reference for more information on.
+Refer to [Stream Analytics Query Language Reference](http://msdn.microsoft.com/en-us/library/dn834998.aspx) for more information on.
 
 Web Site
 The Web Site consumes both device data and aggregated data from the Event Hubs. It caches all the data in memory for at least 10 minutes (which is possible given the small number of supported devices), to ensure that browser clients can efficiently reload the data they are displaying.
