@@ -205,4 +205,7 @@ You should now also see average temperature measurements showing up in the web b
 If you select “All”, you should see raw readings from the device coming in every second.
 If the temperature exceeds 75 degrees (F), you should see an alert showing in the alerts table, once every 20 seconds while the temperature on any of the devices exceeds 75 degrees (F).
 If you cover the shield, you will see an alert telling you the light is turned off.
+
 ![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/WebSiteCapture.png)
+
+Now you are all done with this sample, you can check out additional things to try such as adding more devices, using multi-environment deployment, running without hardware or change the alert threshold. Read more in the Additional things to try section of the wiki.
