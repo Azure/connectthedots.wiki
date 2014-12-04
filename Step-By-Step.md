@@ -66,6 +66,7 @@ amqps://D4:xxxxxxxx@yyyyyyyy.servicebus.windows.net
 Web.Config saved to C:\MyProjectLocation\connectthedots\Azure\ConnectTheDotsWebSite\web.config
 ```
 As you can see above, the ConnectTheDotsCloudDeploy command created two Event Hubs, EHDevices and EHAlerts, also shown in the ConnectTheDots.IO architecture (on the home page of the wiki). It also created four endpoints for AMQP connections from up to four Raspberry Pi devices. If you did not copy the output above to the a file and closed the window, you can retrieve the endpoint strings by 
+
 1. launching http://manage.windowsazure.com
 2. selecting Service Bus in the left nav menu
 3. picking your Namespace 
