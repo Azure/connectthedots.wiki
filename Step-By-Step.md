@@ -57,7 +57,7 @@ Creating Storage Account cdttest1storage in location Central US
 Service Bus management connection string (i.e. for use in Service Bus Explorer):
 Endpoint=sb://ctdtest1-ns.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=zzzzzzz
 
-Device AMQP address strings (for Raspberry PI/devices):
+Device AMQP address strings (for Raspberry Pi/devices):
 amqps://D1:xxxxxxxx@yyyyyyyy.servicebus.windows.net
 amqps://D2:xxxxxxxx@yyyyyyyy.servicebus.windows.net
 amqps://D3:xxxxxxxx@yyyyyyyy.servicebus.windows.net
@@ -114,12 +114,12 @@ As you can see above, the ConnectTheDotsCloudDeploy command created two Event Hu
 * Open the site in a browser to verify it has deployed correctly. 
     * At the bottom of the page you should see “Connected.”. If you see “ERROR undefined” you likely didn’t enable WebSockets for the Azure Web Site (step d above).
 
-# Provision the Raspberry PI:
+# Provision the Raspberry Pi:
 
 * Connect the Raspberry Pi to a power supply, keyboard, mouse, monitor, and Ethernet cable (or Wi-Fi dongle) with and Internet connection.
 * Get a Raspbian NOOBS SD Card or download a NOOBS image as per the instructions on http://www.raspberrypi.org/downloads/
 * Boot the NOOBS SD Card and choose Raspbian (see http://www.raspberrypi.org/help/noobs-setup/ for more information).
-* Connect to the Raspberry PI from your laptop, either via a USB-Serial adapter or via the network via SSH (enable once as per these instructions while booting via a monitor on HDMI and a USB keyboard). To connect using SSH:
+* Connect to the Raspberry Pi from your laptop, either via a USB-Serial adapter or via the network via SSH (enable once as per these instructions while booting via a monitor on HDMI and a USB keyboard). To connect using SSH:
     * For Windows, download PuTTY and PSCP from here.
     * Connect to the Pi using the IP address of the Pi.
 * Once you have connected to the Pi, install on it the Mono runtime and root certs required for a secure SSL connection to Azure:
@@ -145,7 +145,7 @@ echo "Running CloudDemo..."
 ```
 You can also change the –devicename from “R-PI 001” if you like. This is the device name that will show up in the website.
 
-Note: Make sure you use an editor that preserves UNIX line end (Visual Studio does by default, Notepad does NOT). Otherwise the autorun.sh file will not execute on the Raspberry PI. 
+Note: Make sure you use an editor that preserves UNIX line end (Visual Studio does by default, Notepad does NOT). Otherwise the autorun.sh file will not execute on the Raspberry Pi. 
 * Copy the required files from Devices\RaspberryPiGateway\bin\Debug to Raspberry’s /usr/pi/RaspberryPiGateway/: 
     * RaspberryPiGateway.exe
     * Amqp.Net.dll
@@ -159,7 +159,7 @@ You can copy directly to the SD card, or use  the scprip.cmd file found in \devi
 ```
 sudo chmod 755 /home/pi/RaspberryPiGateway/autorun.sh
 ```
-* On the Raspberry PI, modify /etc/rc.local by adding one line to start the gateway program on every boot (OK to skip this if you prefer to run manually after every reboot via /autorun.sh from a shell/SSH session):
+* On the Raspberry Pi, modify /etc/rc.local by adding one line to start the gateway program on every boot (OK to skip this if you prefer to run manually after every reboot via /autorun.sh from a shell/SSH session):
 ```
 Sudo nano /etc/rc.local
 ```
@@ -185,13 +185,13 @@ Sudo reboot
 ![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/ArduinoCOMCapture.png)
 * Disconnect the Arduino from your computer
 
-# Run Raspberry PI + Arduino
+# Run Raspberry Pi + Arduino
 
-* Plug Arduino’s USB cable into one of the Raspberry PI USB ports:
+* Plug Arduino’s USB cable into one of the Raspberry Pi USB ports:
 ![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/PiAndArduinoPhoto.jpg)
 
-Note/Tip: The R-PI in the picture uses a WIFI dongle instead of Ethernet. Look here for tips to configure your SSID/keys.
-* (Re-)start Raspberry PI
+Note/Tip: The R-Pi in the picture uses a WIFI dongle instead of Ethernet. Look here for tips to configure your SSID/keys.
+* (Re-)start Raspberry Pi
 
 If you look at the RaspberryPiGateway.Log file on the Raspberry, you will see the same JSON formatted data being read from the serial port o the Raspberry as you saw being sent from the serial port of the Arduino:
 ```
