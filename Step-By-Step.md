@@ -141,7 +141,7 @@ mozroots --import --ask-remove
 ```
 * Create a directory /home/pi/ RaspberryPiGateway. [NOTE: directory names on the Raspberry are CASE SENSITIVE, so raspberrypigateway is not the same as RaspberryPiGateway]:
 ```
-mkdir /home/pi/ RaspberryPiGateway
+mkdir /home/pi/RaspberryPiGateway
 ```
 * Using Visual Studio on your PC, update Devices\RaspberryPiGateway\scripts\autorun.sh with any one of the four amqp address strings returned by ConnectTheDotsCloudDeploy.exe, i.e. amqps://D1:xxxxxxxx@yyyyyyyy.servicebus.windows.net:
 ```
