@@ -159,10 +159,12 @@ Note: Make sure you use an editor that preserves UNIX line end (Visual Studio do
     * Amqp.Net.dll
     * Newtonsoft.Json.dll
     * scripts/autorun.sh
-You can copy directly to the SD card, or use  the scprip.cmd file found in \devices\RaspberryPiGateway\scripts\scprpi.cmd to copy via SSH. To use the .CMD file, you will need to 
+
+You can copy directly to the SD card, or use  the scprpi.cmd file found in \devices\RaspberryPiGateway\scripts\scprpi.cmd to copy via SSH. To use the .CMD file, you will need to 
         * Remove the "REM" and update the IP address
-        * Change the SCPR download location in the .CMD file as necessary
+        * Change the Putty and Project directories in the .CMD file as necessary
         * Change bin\Debug or bin\Release to reflect whether you built the solution to Debug or Release. 
+
 * Log in to the Raspberry Pi via PuTTY, and make /home/pi/RaspberryPiGateway/autorun.sh executable:
 ```
 sudo chmod 755 /home/pi/RaspberryPiGateway/autorun.sh
