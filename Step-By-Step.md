@@ -1,4 +1,4 @@
-Before jumping into the Step-By-Step guide below, make sure you have read the [perequisites](https://github.com/MSOpenTech/connectthedots/wiki/Prerequisites) and have all software installed.
+Before jumping into the Step-By-Step guide below, make sure you have read the [prerequisites](https://github.com/MSOpenTech/connectthedots/wiki/Prerequisites) and have all software installed.
 
 # Download and Build “ConnectTheDots”:
 * Download or clone the “ConnectTheDots” solution from https://github.com/MSOpenTech/connectthedots. Save it to a directory near the root of your drive, e.g. c:\software, as the subsequent build might fail if you bury it too far down and the pathnames are too long. 
@@ -128,7 +128,7 @@ As you can see above, the ConnectTheDotsCloudDeploy command created two Event Hu
 * Get a Raspbian NOOBS SD Card or download a NOOBS image as per the instructions on http://www.raspberrypi.org/downloads/
 * Boot the NOOBS SD Card and choose Raspbian (see http://www.raspberrypi.org/help/noobs-setup/ for more information).
 * Connect to the Raspberry Pi from your laptop, either via a USB-Serial adapter or via the network via SSH (enable once as per these instructions while booting via a monitor on HDMI and a USB keyboard). To connect using SSH:
-    * For Windows, download PuTTY and PSCP from here.
+    * For Windows, download PuTTY and PSCP from [here] (http://www.putty.org/).
     * Connect to the Pi using the IP address of the Pi.
 * Once you have connected to the Pi, install on it the Mono runtime and root certs required for a secure SSL connection to Azure:
     * Run the following from a shell (i.e. via SSH). 
