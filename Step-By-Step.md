@@ -22,11 +22,11 @@ If you get build errors showing that the AMQP.Net Lite NuGet package cannot be f
 </files>
 
 ```   
-    * Open a Developer Command Prompt for VS2013, and run build.cmd from the directory in which you saved AMQPLite. You should now see AMQPNetLite.0.1.0-alpha.nupkg in the build/packages folder.
-    * Back in Visual Studio, add this folder as a private NuGet location:
 
-        * Open Tools, Options, NuGet Package Manager, Package Sources and add “`<youramqpnetlitepath>`\Build\Packages” as a new package source.
-    * Build the ConnectTheDots.sln solution again. 
+* Open a Developer Command Prompt for VS2013, and run build.cmd from the directory in which you saved AMQPLite. You should now see AMQPNetLite.0.1.0-alpha.nupkg in the build/packages folder.
+* Back in Visual Studio, add this folder as a private NuGet location:
+* Open Tools, Options, NuGet Package Manager, Package Sources and add “`<youramqpnetlitepath>`\Build\Packages” as a new package source.
+* Build the ConnectTheDots.sln solution again. 
 
 # Create Azure resources for Event Hub:
 
