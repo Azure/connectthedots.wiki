@@ -7,7 +7,7 @@ If you get build errors showing that the AMQP.Net Lite NuGet package cannot be f
 
     * Download or clone from http://amqpnetlite.codeplex.com
     * In the directory where you saved AMQPLite, open Amqp.Net.nuspec for editing. To avoid errors when you build the ConnectTheDots solution, comment out or remove all `<file>` elements for platforms for which you don’t have tooling, that is, comment or delete all except for “bin\Release\Amqp.Net\*.*” in Amqp.Net.nuspec:
-``xml
+```xml
 <files>
     <file src="bin\Release\Amqp.Net\*.*" target="lib\net" />
     <!--<file src="bin\Release\Amqp.NetCF39\*.*" target="lib\netcf39" />
@@ -20,7 +20,7 @@ If you get build errors showing that the AMQP.Net Lite NuGet package cannot be f
     <file src="bin\Release\Amqp.Store\*.*" target="lib\windows8" />
     <file src="bin\Release\Amqp.WP\*.*" target="lib\windowsphone8" />-->
 </files>
-``   
+```   
     * Open a Developer Command Prompt for VS2013, and run build.cmd from the directory in which you saved AMQPLite. You should now see AMQPNetLite.0.1.0-alpha.nupkg in the build/packages folder.
     * Back in Visual Studio, add this folder as a private NuGet location:
 
