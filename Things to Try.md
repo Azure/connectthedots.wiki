@@ -6,7 +6,11 @@ cd ConnectTheDotsCloudDeploy\bin\debug\
 ConnectTheDotsCloudDeploy.exe –n <name> -ps <publishsettingsfile> -transform
 ```
 
-**Running without hardware**: The RaspberryPiGateway is a C# console application that can also run on Windows. Specify a COM port on the command line (i.e. -serial COM10) and you can receive serial data from an Arduino Uno. 
+**Running without hardware**: The RaspberryPiGateway is a C# console application that can also run on Windows. Specify a COM port in the RaspberryPiGateway.exe.config configuration file, using the format "COMx" where x is the COM Port number you can see displaying in the Devices Manager in Windows when connecting the Arduino to your PC) and you can receive serial data from an Arduino Uno. Here is how the line would look like in the configuration file if the COM port # is 4:
+```xml
+<add key ="serialPortName" value ="COM4" />
+```
+
 If you do not have an Arduino or Weather Shield, you can compile the RaspberryPiGateway to generate random temperature data by uncommenting the following line in Devices\RaspberryPiGateway\Program.cs:
 
 ```csharp
