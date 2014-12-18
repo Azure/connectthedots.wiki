@@ -152,13 +152,13 @@ sudo chmod 755 /home/pi/RaspberryPiGateway/autorun.sh
 Sudo nano /etc/rc.local
 ```
 
-        When you are in the nano editor, insert or change the reference to autorun.sh to be the following:
+* When you are in the nano editor, insert or change the reference to autorun.sh to be the following:
 
 ```
 /home/pi/RaspberryPiGateway/autorun.sh &
 ```
 
-        To exit the nano editor use Ctrl-x. To have the new settings take effect, reboot the Raspberry Pi by cycling the power or by issuing the command 
+* To exit the nano editor use Ctrl-x. To have the new settings take effect, reboot the Raspberry Pi by cycling the power or by issuing the command 
 
 ```
 Sudo reboot
