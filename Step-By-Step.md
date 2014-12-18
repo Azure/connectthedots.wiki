@@ -42,7 +42,7 @@ amqps://D4:xxxxxxxx@yyyyyyyy.servicebus.windows.net
 
 Web.Config saved to C:\MyProjectLocation\connectthedots\Azure\ConnectTheDotsWebSite\web.config
 ```
-As you can see above, the ConnectTheDotsCloudDeploy command created two Event Hubs, EHDevices and EHAlerts, also shown in the ConnectTheDots.IO architecture (on the home page of the wiki). It also created four endpoints for AMQP connections from up to four Raspberry Pi devices. If you did not copy the output above to the a file and closed the window, you can retrieve the endpoint strings by 
+As you can see above, the ConnectTheDotsCloudDeploy command created two Event Hubs, EHDevices and EHAlerts, also shown in the ConnectTheDots.IO architecture (on the home page of the wiki). It also created four endpoints for AMQP connections from your remote devices such as Raspberry Pi devices. If you did not copy the output above to the a file and closed the window, you can retrieve the endpoint strings by 
 
 1. launching http://manage.windowsazure.com
 2. selecting Service Bus in the left nav menu
@@ -108,53 +108,59 @@ As you can see above, the ConnectTheDotsCloudDeploy command created two Event Hu
     * For Windows, download PuTTY and PSCP from [here] (http://www.putty.org/).
     * Connect to the Pi using the IP address of the Pi.
 * Once you have connected to the Pi, install on it the Mono runtime and root certs required for a secure SSL connection to Azure:
-    * Run the following from a shell (i.e. via SSH). 
-Note: Especially steps 1 and 2 can take a long time to download/un-compress.
+    * Run the following from a shell (i.e. via SSH). Note: Especially steps 1 and 2 can take a long time to download/un-compress.
+
 ```
 sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get install mono-complete
 mozroots --import --ask-remove
 ```
+
 * Create a directory /home/pi/ RaspberryPiGateway. [NOTE: directory names on the Raspberry are CASE SENSITIVE, so raspberrypigateway is not the same as RaspberryPiGateway]:
+
 ```
 mkdir /home/pi/RaspberryPiGateway
 ```
-* Using Visual Studio on your PC, update Devices\RaspberryPiGateway\scripts\autorun.sh with any one of the four amqp address strings returned by ConnectTheDotsCloudDeploy.exe, i.e. amqps://D1:xxxxxxxx@yyyyyyyy.servicebus.windows.net:
-```
-…
-#!/bin/bash
-echo "Running CloudDemo..."
-#sudo -u pi /usr/bin/mono /home/pi/RaspberryPiGateway/RaspberryPiGateway.exe -forever -deviceid C8CA5B13-A550-4FF0-B823-46D8A2640880 -devicename "R-PI 001" -address amqps://D1:xxxxxxxx@yyyyyyyy.servicebus.windows.net -target ehdevices -tracelevel information >> /home/pi/RaspberryPiGateway/RaspberryPiGateway.log &
-…
-```
-You can also change the –devicename from “R-PI 001” if you like. This is the device name that will show up in the website.
 
-Note: Make sure you use an editor that preserves UNIX line end (Visual Studio does by default, Notepad does NOT). Otherwise the autorun.sh file will not execute on the Raspberry Pi. 
-* Copy the required files from Devices\RaspberryPiGateway\bin\Debug to Raspberry’s /usr/pi/RaspberryPiGateway/: 
-    * RaspberryPiGateway.exe
-    * Amqp.Net.dll
-    * Newtonsoft.Json.dll
-    * scripts/autorun.sh
+* Using Visual Studio on your PC, update Devices\RaspberryPiGateway\RaspberryPiGateway.exe.config with any one of the four amqp address strings returned by ConnectTheDotsCloudDeploy.exe, i.e. amqps://D1:xxxxxxxx@yyyyyyyy.servicebus.windows.net, and the 
+name that you want displayed on the Azure website for your device.
 
-You can copy directly to the SD card, or use  the scprpi.cmd file found in \devices\RaspberryPiGateway\scripts\scprpi.cmd to copy via SSH. To use the .CMD file, you will need to 
-        * Remove the "REM" and update the IP address
-        * Change the Putty and Project directories in the .CMD file as necessary
-        * Change bin\Debug or bin\Release to reflect whether you built the solution to Debug or Release. 
+```
+<add key ="Sensor" value="Arduino Weathershield"/>
+<add key ="EdgeGateway" value="RaspberryPi"/>
+<add key="DeviceDisplayName" value="RPi b9/1508 test" />
+<add key="AMQPAddress" value="amqps://[keyname]:[key]@[namespace].servicebus.windows.net" />
+<add key="EHtarget" value="ehdevices" />
+```
+
+        Note: Make sure you use an editor that preserves UNIX line end (Visual Studio does by default, Notepad does NOT). Otherwise the autorun.sh file will not execute on the Raspberry Pi. 
+* Use  the SCPRPI.CMD file found in \devices\RaspberryPiGateway\scripts\scprpi.cmd to copy all requisite files from your computer to the Pi. To use the .CMD file, you will need to 
+        
+    * Remove the "REM" and update the IP address
+    * Change the Putty and Project directories in the .CMD file as necessary
+    * Change bin\Debug or bin\Release to reflect whether you built the solution to Debug or Release. 
 
 * Log in to the Raspberry Pi via PuTTY, and make /home/pi/RaspberryPiGateway/autorun.sh executable:
+
 ```
 sudo chmod 755 /home/pi/RaspberryPiGateway/autorun.sh
 ```
+
 * On the Raspberry Pi, modify /etc/rc.local by adding one line to start the gateway program on every boot (OK to skip this if you prefer to run manually after every reboot via /autorun.sh from a shell/SSH session):
+
 ```
 Sudo nano /etc/rc.local
 ```
-When you are in the nano editor, insert or change the reference to autorun.sh to be the following:
+
+        When you are in the nano editor, insert or change the reference to autorun.sh to be the following:
+
 ```
 /home/pi/RaspberryPiGateway/autorun.sh &
 ```
-To exit the nano editor use Ctrl-x. To have the new settings take effect, reboot the Raspberry Pi by cycling the power or by issuing the command 
+
+        To exit the nano editor use Ctrl-x. To have the new settings take effect, reboot the Raspberry Pi by cycling the power or by issuing the command 
+
 ```
 Sudo reboot
 ```
@@ -181,10 +187,12 @@ Note/Tip: The R-Pi in the picture uses a WIFI dongle instead of Ethernet. Look h
 * (Re-)start Raspberry Pi
 
 If you look at the RaspberryPiGateway.Log file on the Raspberry, you will see the same JSON formatted data being read from the serial port o the Raspberry as you saw being sent from the serial port of the Arduino:
+
 ```
 Parsed data from serial port as: 
 ":0,"windgustmph_10m":0.0,"windgustdir_10m":0,"hmdt":44.9,"temp":73.1,"tempH":23.6,"rainin":0.0,"dailyrainin":0.0,"prss":100432.75,"batt":4.39,"lght":0.74}
 ```
+
 Shortly later in the log file you will see “Message sent” meaning that same data was sent over AMQPS to Azure.
 
 You should now also see average temperature measurements showing up in the web browser every minute.
