@@ -124,7 +124,7 @@ mkdir /home/pi/RaspberryPiGateway
 ```
 
 * Using Visual Studio on your PC, update Devices\RaspberryPiGateway\RaspberryPiGateway.exe.config with any one of the four amqp address strings returned by ConnectTheDotsCloudDeploy.exe, i.e. amqps://D1:xxxxxxxx@yyyyyyyy.servicebus.windows.net, and the 
-name that you want displayed on the Azure website for your device. Note: Make sure you use an editor that preserves UNIX line end (Visual Studio does by default, Notepad does NOT). Otherwise the autorun.sh file will not execute on the Raspberry Pi.
+name that you want displayed on the Azure website for your device. 
 
 ```
 <add key ="Sensor" value="Arduino Weathershield"/>
