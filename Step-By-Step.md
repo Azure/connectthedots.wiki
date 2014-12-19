@@ -7,7 +7,7 @@ Before jumping into the Step-By-Step guide below, make sure you have read the [p
 # Create Azure resources for Event Hub:
 
 * Download publishsetting file from Azure. This will contain information about your current subscription and be used to configure other components of your solution.
-    * Go to https://manage.windowsazure.com/publishsettings/index?client=powershell) and save to local disk `<publishsettingsfile>` (contains keys to manage all resources in your subscriptions, so handle with care). Save this to the same folder as the ConnectTheDotsDeploy.exe file is found (Either Azure\ConnectTheDotsCloudDeploy\bin\Release directory (or \Debug directory, depending upon how you built the solution.)
+    * Go to https://manage.windowsazure.com/publishsettings/ and save to local disk `<publishsettingsfile>` (contains keys to manage all resources in your subscriptions, so handle with care). Save this to the same folder as the ConnectTheDotsDeploy.exe file is found (Either Azure\ConnectTheDotsCloudDeploy\bin\Release directory (or \Debug directory, depending upon how you built the solution.)
     * **If you have access to multiple subscriptions, make sure the file only contains the subscription that you want to use. Otherwise, edit and remove the other XML elements for the other subscriptions**.
 * Run ConnectTheDotsCloudDeploy from an elevated command prompt (“Run as administrator”) , passing a name to be used for all cloud resources, and the publishsetting file
     * Chose a `<name>` that has only letters and numbers – no spaces, dashes, underlines, etc. (If the publishsettingsfile filename has spaces in it, you will get an error saying the file cannot be found. Surround just the publishsettingsfile with quotation marks and re-run ConnectTheDotsCloudDeploy.exe.)
@@ -92,7 +92,7 @@ As you can see above, the ConnectTheDotsCloudDeploy command created two Event Hu
     * Region: <pick same region as you used for Stream Analytics>
     * Database server: no database
     * Password: <leave suggested password>
-* Publish [You might need to install WebDeploy extension if you are having an error stating that the Web deployment task failed. You can find WebDeploy here). 
+* Publish (you might need to install WebDeploy extension if you are having an error stating that the Web deployment task failed. You can find WebDeploy [here](http://www.iis.net/downloads/microsoft/web-deploy)). 
 * Enable WebSockets for the new Azure Web site
     * Browse to https://manage.windowsazure.com and select your Azure Web Site.
     * Click on the Configure tag. Then set WebSockets to  On
