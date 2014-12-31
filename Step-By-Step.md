@@ -169,7 +169,7 @@ Sudo reboot
 * Connect the Arduino Uno R3 directly to your computer with the USB cable
 * Install and run the Arduino IDE (we recommend the 1.5.8 version, with the Windows Installer) which you can find on the [Arduino.cc site](http://arduino.cc/en/Main/Software).
 * If necessary, install the Windows device drivers for the Arduino on your computer, following the instructions [here](http://arduino.cc/en/Guide/Windows#toc4).
-* Download the Weather Shield libraries from here (as per the instruction in the Weather Shield Hookup guide).
+* Download the Weather Shield libraries from [here](https://dlnmh9ip6v2uc.cloudfront.net/assets/b/5/9/7/f/52cd8187ce395fa7158b456c.zip) (as per the instruction in the [Weather Shield Hookup guide](https://learn.sparkfun.com/tutorials/weather-shield-hookup-guide)).
     * Extract all files from the ZIP file to a temporary location, then import the two folders (HTU21D_Humidity and MPL3115A2_Pressure) in the Arduino IDE by clicking Sketch, Import Library, Add Library and selecting the folder (once for each folder).
 * In the Arduino IDE open Devices\Arduino\WeathershieldJson.ino (it is modified from the original Spark fun sample to send data in JSON format) 
 * Compile and upload the Weather Shield sketch to the Arduino: File/Upload or Crtl-U or press the Right Arrow. 
