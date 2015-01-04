@@ -32,67 +32,138 @@ In addition to the sensors data, we wanted to identify the source of the informa
 # Raspberry Pi: Gateway
 The Gateway reads the sensor data from a serial port and sends it to Azure Event Hub using the AMQP protocol. The Gateway could have used HTTP as well, but AMQP is more efficient for higher data volumes, and also allows for commands to be sent back from the Cloud to the device over the same connection (the sample does not implement a backchannel, however).
 
-The Gateway code (Devices\RaspberryPiGateway\Program.cs) is a console application and is written in C#. It uses the Mono runtime on the Raspberry PI, but can also be run on Windows to ease development/debugging. Command line arguments allow configuration of 
--	Serial port names (-serial),
--	Azure Event Hub server names and credentials (-address and –target)
--	Device friendly name and device id (-devicename, -deviceid)
--	Send frequency (-frequency).
+The Gateway code (Devices\RaspberryPiGateway\Program.cs) is a console application and is written in C#. It uses the Mono runtime on the Raspberry PI, but can also be run on Windows to ease development/debugging.
 
-The Gateway reads data from the serial port on a background thread, and parses it into a C# dictionary (error handling and loop removed for brevity), which it places into the global variable (lastDataSample):
+During initialization:
+- We read application settings such as Azure connection information from a configuration file
+- We establish a secured connection with Azure Event Hubs using the AMQPs protocol
+- We start the main routine
+
+The Gateway supports the hot plug and play of several sensors on USB connectors. The main routine scans the Serial Ports available and starts a listening thread for each of the valid serial ports. If a Serial Port is no longer available, the main routine aborts the listening thread that was starting to monitor this specific Serial Port. 
+
+The listening threads open a valid serial port and loop on the ReadLine() function. Each time a new message is received, they extract the data (which is in the JSON format) and call the SendAmqpMessage function (see description below).
+To make the thread more robust, we are allowing the closing and reopening of the serial port if an exception was triggered when reading on the port. The main routine of the Gateway is responsible of checking the validity of the Serial Port and will kill the threads listening a serial port no longer valid.
 ```c#
-serialPort = new SerialPort (serialPortName, 9600);
-serialPort.DtrEnable = true;
-serialPort.Open ();
-…
-var valuesJson = serialPort.ReadLine ();
-var valueDict = JsonConvert.DeserializeObject<Dictionary<string, object>> (valuesJson);
-if (valueDict != null)
-{
-    Interlocked.Exchange(ref lastDataSample, valueDict);
-}
+public static void ListeningForSensors(string port) 
+         { 
+             string serialPortName = port; 
+             SerialPort serialPort = null; 
+ 
+             // We want the thread to restart listening on the serial port if it crashed 
+             while (MAINSWITCH) 
+             { 
+                 logger.Info("Starting listening loop for serial port {0}", serialPortName); 
+                 try 
+                 { 
+                     serialPort = new SerialPort(serialPortName, 9600); 
+                     serialPort.DtrEnable = true; 
+                     serialPort.Open(); 
+                     while (MAINSWITCH) 
+                     { 
+                         Debug.WriteLine("Reading from Serial Port"); 
+                         var valuesJson = serialPort.ReadLine(); 
+                         Debug.WriteLine("Read Data from Serial Port: {0}", valuesJson); 
+                         try 
+                         { 
+                             // Send JSON message to the Cloud 
+                             SendAmqpMessage(valuesJson); 
+                         } 
+                         catch (Exception e) 
+                         { 
+                             logger.Error("Error parsing and sending data from serial port {2} : {0}, Data: {1}", e.Message, valuesJson, serialPortName); 
+                         } 
+                     } 
+                 } 
+                 catch (Exception e) 
+                 { 
+                     logger.Error("Error processing data from serial port: {0} ", e.Message); 
+                 } 
+                 // When we are reaching this point, that means whether the COM port reading failled or the sensors has been disconnected 
+                 // we will try to close the port properly, but if the device has been disconnected, this will trigger an exception 
+                 try 
+                 { 
+                     if (serialPort.IsOpen) serialPort.Close(); 
+                     if (serialPort != null) serialPort = null; 
+                 } 
+                 catch (Exception e) 
+                 { 
+                     logger.Error("Error when trying to close the serial port: {0} ", e.Message); 
+                 } 
+                 // We restart the thread if there has been some failure when reading from serial port 
+                 Thread.Sleep(800); 
+             } 
+         } 
 ```
-The main thread retrieves the sample data from the global variable. It converts it into an AMQP message, and adds additional information like 
+The SendAmqpMessage function is called to send JSON data to Azure Event Hubs. It converts the JSON message into an AMQP message, and adds additional information like 
 -	A message type (called “Subject” to match the name of the corresponding AMQP header), which identifies the message as a “weather” record and can be used by consumers to differentiate it from other sensor types that may be added in the future,
 -	a UTC date time stamp (the Arduino doesn’t have a clock) and
 -	Device ID and Device Name (so that the Arduino code can remain the same on all sensors),
--	A partition key that is used by Azure Event Hub to ensure that all messages from a gateway for into the same Event Hub partition (preserves order, and can allow for more processing by backend systems that need to aggregate data from specific devices).
+-	A partition key that is used by Azure Event Hub to ensure that all messages from a gateway go into the same Event Hub partition (preserves order, and can allow for more processing by backend systems that need to aggregate data from specific devices).
+As the function can be called concurrently by the several threads listening on Serial Ports, we protect the resource (AMQP sender object) using Thread.Interlocked.
+
 ```c#
-var sample = Interlocked.Exchange(ref lastDataSample, null);
-if (sample == null) return;
+        public static void SendAmqpMessage(string valuesJson) 
+         { 
+             // If there is no value passed as parameter, do nothing 
+             if (valuesJson == null) return; 
 
-Message message = new Message();
-message.Properties = new Properties()
-{
-    Subject = "wthr",              // Message type: Weather
-    CreationTime = DateTime.UtcNow, // Time of data sampling
-};
+             // Deserialize Json message 
+             var sample = JsonConvert.DeserializeObject<Dictionary<string, object>>(valuesJson); 
+             if (sample == null) 
+             { 
+                 logger.Info("Error parsing JSON message {0}", valuesJson); 
+                 return; 
+             } 
 
-message.MessageAnnotations = new MessageAnnotations();
-// Event Hub partition key: device id - ensures that all messages from this device go to the same partition and thus preserve order/co-location at processing time
-message.MessageAnnotations[new Symbol("x-opt-partition-key")] = deviceId;
-
-message.ApplicationProperties = new ApplicationProperties();
-message.ApplicationProperties["time"] = message.Properties.CreationTime;
-message.ApplicationProperties["from"] = deviceId; // Originating device
-message.ApplicationProperties["dspl"] = deviceDisplayName;      // Display name for originating device
-
-if (sample != null && sample.Count > 0)
-{
-    var outDictionary = new Dictionary<string, object>(sample);
-    outDictionary["Subject"] = message.Properties.Subject; // Message Type
-    outDictionary["time"] = message.Properties.CreationTime;
-    outDictionary["from"] = deviceId; // Originating device
-    outDictionary["dspl"] = deviceDisplayName;      // Display name for originating device
-
-    message.Properties.ContentType = "text/json";
-    message.Body = new Data() { Binary = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(outDictionary)) };
-}
-else
-{
-    message.Properties.Subject = "wthrerr";
-}
-
-sender.Send(message, SendOutcome, null); // Send to the cloud asynchronously
+             // Convert JSON data in 'sample' into body of AMQP message 
+             // Only data added by gateway is time of message (since sensor may not have clock)  
+             deviceId = Convert.ToString(sample["DeviceGUID"]);      // Unique identifier from sensor, to group items in event hub 
+ 
+             Message message = new Message(); 
+             message.Properties = new Properties() 
+             { 
+                 Subject = Convert.ToString(sample["Subject"]),              // Message type (e.g. "wthr") defined in sensor code, sent in JSON payload 
+                 CreationTime = DateTime.UtcNow, // Time of data sampling 
+             }; 
+             message.MessageAnnotations = new MessageAnnotations(); 
+             // Event Hub partition key: device id - ensures that all messages from this device go to the same partition and thus preserve order/co-location at processing time 
+             message.MessageAnnotations[new Symbol("x-opt-partition-key")] = deviceId; 
+             message.ApplicationProperties = new ApplicationProperties(); 
+             message.ApplicationProperties["time"] = message.Properties.CreationTime; 
+             message.ApplicationProperties["from"] = deviceId; // Originating device 
+             message.ApplicationProperties["dspl"] = sample["dspl"];      // Display name for originating device defined in sensor code, sent in JSON payload 
+ 
+             if (sample != null && sample.Count > 0) 
+             { 
+ #if! SENDAPPPROPERTIES 
+                 var outDictionary = new Dictionary<string, object>(sample); 
+                 outDictionary["Subject"] = message.Properties.Subject; // Message Type 
+                 outDictionary["time"] = message.Properties.CreationTime; 
+                 outDictionary["from"] = deviceId; // Originating device 
+                 outDictionary["dspl"] = sample["dspl"];      // Display name for originating device 
+                 message.Properties.ContentType = "text/json"; 
+                 message.Body = new Data() { Binary = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(outDictionary)) }; 
+ #else 
+                 foreach (var sampleProperty in sample) 
+ 				{ 
+ 					message.ApplicationProperties [sample.Key] = sample.Value; 
+ 				} 
+ #endif 
+             } 
+             else 
+             { 
+                 // No data: send an empty message with message type "weather error" to help diagnose problems "from the cloud" 
+                 message.Properties.Subject = "wthrerr"; 
+             } 
+ 
+             // Send to the cloud asynchronously 
+             // Obtain handle on AMQP sender-link object 
+             if (0 == Interlocked.Exchange(ref sendingMessage, 1)) 
+             { 
+                 sender.Send(message, SendOutcome, null); 
+                 Interlocked.Exchange(ref sendingMessage, 0); 
+             } 
+         } 
 ```
 The AMQP message duplicates key information into the message’s ApplicationProperties. This allows for native routing and filtering in AMQP messaging systems like Azure Event Hub (not actually done in this sample). The main message is placed as JSON into the message body (which is opaque to AMQP messaging systems). [ Note: an alternate approach that is implemented under #ifdef is to place all properties as ApplicationProperties and not use a message body at all. However, many consumers – like Azure Streaming Analytics) – only process the message body. ]
 
