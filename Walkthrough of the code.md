@@ -12,7 +12,22 @@ The Arduino code (Devices\Arduino\WeathershieldJson.ino) is essentially SparkFun
   MYSERIAL.print(light_lvl, 2);
   MYSERIAL.println("}");
 ```
-This makes parsing of the data on the Raspberry PI Gateway more generic, but fundamentally an unmodified sample could have been used at the cost of adding CSV parsing to the Gateway.
+This makes parsing of the data on the Raspberry PI Gateway more generic.
+In addition to the sensors data, we wanted to identify the source of the information at the sensor level itself, hence the DeviceDisplayName and DeviceGUID added to the JSON message.
+```c
+  MYSERIAL.print("\"dspl\":"); 
+  MYSERIAL.print("\""); 
+  MYSERIAL.print(DeviceDisplayName); 
+  MYSERIAL.print("\""); 
+  MYSERIAL.print(",\"Subject\":"); 
+  MYSERIAL.print("\""); 
+  MYSERIAL.print(SensorSubject); 
+  MYSERIAL.print("\""); 
+  MYSERIAL.print(",\"DeviceGUID\":"); 
+  MYSERIAL.print("\""); 
+  MYSERIAL.print(DeviceGUID); 
+  MYSERIAL.print("\""); 
+```
 
 # Raspberry Pi: Gateway
 The Gateway reads the sensor data from a serial port and sends it to Azure Event Hub using the AMQP protocol. The Gateway could have used HTTP as well, but AMQP is more efficient for higher data volumes, and also allows for commands to be sent back from the Cloud to the device over the same connection (the sample does not implement a backchannel, however).
