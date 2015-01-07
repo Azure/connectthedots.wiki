@@ -421,17 +421,12 @@ The tool displays the most important credentials, and also adds them to the web.
 
 # Troubleshooting tips:
 Raspberry Pi:
--	Diagnostics logs: tail /home/RaspberryPiGateway/RaspberryPiGateway.log
+-	Diagnostics logs: tail /home/RaspberryPiGateway/logs
 -	You can run the gateway exe manually, i.e.
 ```
 cd /home/pi/RaspberryPiGateway
-mono RaspberryPiGateway.exe -forever -deviceid C8CA5B13-A550-4FF0-B823-46D8A2640880 -devicename "R-PI 001" -address amqps://D1:xxxxxxxx@yyyyyyyy.servicebus.windows.net -target ehdevices -tracelevel information
+mono RaspberryPiGateway.exe
 ```	
-Additional options: 
-    -	-**tracelevel verbose**: logs/shows more details
-    -	-**tracelevel error**: logs/shows only errors (use this if you plan to run your Gateway for a long time, otherwise your SD Card will fill up)
-    -	-**serial** `<port>`: use a different port than the default /dev/ttyACM0, i.e. -serial /dev/ttyACM1 (or -serial COM10 for use on Windows).
-    -	-**frequency** `<milliseconds>`: send data to the cloud at a different time interval. Default: 1000 (1 second). 
 
 If you want to “stress test” your Raspberry PI/network connection, uncomment “`#define LOG_MESSAGE_RATE`” Devices\RaspberryPIGateway\Program.cs and use –frequency 0 (you may also want to un-define the TRACE symbol in VS build options, or use -tracelevel error, or you may be measuring the speed of your SD Card). [ ad hoc observations: expect ~200-400 msg/s on a R-PI B+. EventHub will throttle at 1000 msg/s per partition. ].
 
@@ -444,7 +439,7 @@ Azure:
 -	No data coming into browser: make sure WebSockets are enabled in Azure Web Services (see above).
 -	Verify if data comes into Event Hub either from the devices or Azure Streaming Analytics: Use [Service Bus Explorer](https://code.msdn.microsoft.com/windowsazure/Service-Bus-Explorer-f2abca5a), connect with the management connection string returned by ConnectTheDotsCloudDeploy.exe:
 ```
-D:\Source\Repos\connectthedots\Azure\ConnectTheDotsCloudDeploy\bin\Debug> 
+D:\Source\Repos\connectthedots\Azure\CloudDeploy\ConnectTheDotsCloudDeploy\bin\Debug> 
 ConnectTheDotsCloudDeploy.exe –n ctdtest1 –ps d:\temporary\MarkusHMSDN.publishsettings
 Creating Service Bus namespace ctdtest1-ns in location Central US
 …
