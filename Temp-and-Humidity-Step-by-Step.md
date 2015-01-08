@@ -9,6 +9,7 @@ On the cloud side, we are showing how to use the near real-time analytics engine
 ##Try it yourself!
 
 In order to reproduce this scenario, you will need to go through the following steps:
+
 1. Clone or download the ConnectTheDots.io project on your machine.
 2. Setup the Azure services following [these instructions](https://github.com/MSOpenTech/connectthedots/blob/master/Azure/CloudDeploy/ConnectTheDotsCloudDeploy/Docs/Temp%20and%20Humidity%20Azure%20setup.md) 
 3. [Build and publish the website](https://github.com/MSOpenTech/connectthedots/blob/master/Azure/WebSite/ConnectTheDotsWebSite/Docs/Temp%20and%20Humidity%20Website%20setup.md)
