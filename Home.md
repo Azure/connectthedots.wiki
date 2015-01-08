@@ -12,9 +12,9 @@ In this project, you will find several scenarios using various types of hardware
 
 In order to reproduce one of the ConnectTheDots.io scenarios, you will need the following tools and subscriptions:
 
-1.Microsoft Azure subscription ([free trial subscription](http://azure.microsoft.com/en-us/pricing/free-trial/) is sufficient)
-2.Access to the [Azure Streaming Analytics Preview](https://account.windowsazure.com/PreviewFeatures)
-3.Visual Studio 2013 – [Community Edition](http://www.visualstudio.com/downloads/download-visual-studio-vs) or above
+1. Microsoft Azure subscription ([free trial subscription](http://azure.microsoft.com/en-us/pricing/free-trial/) is sufficient)
+2. Access to the [Azure Streaming Analytics Preview](https://account.windowsazure.com/PreviewFeatures)
+3. Visual Studio 2013 – [Community Edition](http://www.visualstudio.com/downloads/download-visual-studio-vs) or above
 
 ##Scenario 1: Temperature and Humidity monitoring
 
