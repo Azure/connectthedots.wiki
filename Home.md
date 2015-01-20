@@ -2,7 +2,7 @@
 The MS Open Tech ConnectTheDots.io project illustrates how to connect sensors and devices to the Microsoft Azure Cloud, and use Microsoft Azure to analyze and visualize the resulting data streams.
 
 In a typical topology, sensors connect directly (when they support the necessary network and security stacks) or through a local gateway to a data ingestion service (Azure Event Hubs in our case). Once in the cloud, the data streams are fed into analytics, big data, machine learning services and dashboards.
-![](https://github.com/MSOpenTech/connectthedots/blob/dev/Wiki/Images/ConnectTheDots%20architecture.png)
+![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/ConnectTheDots%20architecture.png)
 
 Microsoft Azure offers several such services like [Event Hubs](http://azure.microsoft.com/en-us/services/event-hubs/), [Stream Analytics](http://azure.microsoft.com/en-us/services/stream-analytics/), [HD Insight](http://azure.microsoft.com/en-us/services/hdinsight/), [Websites](http://azure.microsoft.com/en-us/services/websites/), [Machine Learning](http://azure.microsoft.com/en-us/services/machine-learning/) designed with IoT scenarios in mind.
 The ConnectTheDots.IO project provides you with all the code and step-by-step instructions to build and deploy such an end-to-end solution.
