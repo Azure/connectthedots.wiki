@@ -22,6 +22,6 @@ The first scenario we implemented is a simple temperature and humidity monitorin
 - Arduino boards with Weather Shield sensors attached to a Raspberry Pi gateway sending data to Azure Event Hubs
 - .NET Micro Framework Gadgeteer board sending its sensors data directly to Azure Event Hubs.
 On the cloud side, we are showing how to use the near real-time analytics engine Azure Stream Analytics to generate temperature average and alerts across all devices. The real-time data streams, average, and alerts are then visualized in a Microsoft Azure Website, which can be viewed with any HTML5-capable browser. The high level architecture for this scenario is shown in the figure below.
-![](https://github.com/MSOpenTech/connectthedots/blob/dev/Wiki/Images/ConnectTheDots%20Temp%20and%20Hmdt%20Architecture.png)
+![](https://github.com/MSOpenTech/connectthedots/blob/master/Wiki/Images/ConnectTheDots%20Temp%20and%20Hmdt%20Architecture.png)
 
 If you want to try this scenario, you can follow the [Step By Step](https://github.com/MSOpenTech/connectthedots/wiki/Temp-and-Humidity-Step-by-Step) guide.
