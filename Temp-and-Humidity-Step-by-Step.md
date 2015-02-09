@@ -14,8 +14,8 @@ In order to reproduce this scenario, you will need to go through the following s
 2. Setup the Azure services following [these instructions](https://github.com/MSOpenTech/connectthedots/blob/master/Azure/CloudDeploy/ConnectTheDotsCloudDeploy/Docs/Temp%20and%20Humidity%20Azure%20setup.md) 
 3. [Build and publish the website](https://github.com/MSOpenTech/connectthedots/blob/master/Azure/WebSite/ConnectTheDotsWebSite/Docs/Temp%20and%20Humidity%20Website%20setup.md)
 4. Set up the devices
-    - If you are planning to use the Raspberry Pi + Arduino combination, read the instructions for setting up the [Raspberry Pi Gateway](https://github.com/MSOpenTech/connectthedots/blob/master/Devices/Gateways/RaspberryPi/RaspberryPiGateway/Docs/Raspberry%20Pi%20Gateway%20setup.md) and the [Arduino board](https://github.com/MSOpenTech/connectthedots/blob/master/Devices/Arduino/Docs/Arduino%20and%20Weather%20Shield%20setup.md)
-	- If you want to try the .NET Microframework code on a Gadgeteer kit, read [these instructions](https://github.com/MSOpenTech/connectthedots/blob/master/Devices/NETMF/ConnectTheDotsGadgeteer/Docs/NETMF%20Gadgeteer%20setup.md).
+    - If you are planning to use the Raspberry Pi + Arduino combination, read the instructions for setting up the [Raspberry Pi Gateway](https://github.com/MSOpenTech/connectthedots/blob/master/Devices/Gateways/RaspberryPi/RaspberryPiGateway/Docs/Raspberry%20Pi%20Gateway%20setup.md) and the [Arduino board](https://github.com/MSOpenTech/connectthedots/blob/master/Devices/GatewayConnectedDevices/Arduino/Docs/Arduino%20and%20Weather%20Shield%20setup.md)
+	- If you want to try the .NET Microframework code on a Gadgeteer kit, read [these instructions](https://github.com/MSOpenTech/connectthedots/blob/master/Devices/DirectlyConnectedDevices/NETMF/ConnectTheDotsGadgeteer/Docs/NETMF%20Gadgeteer%20setup.md).
 
 ##Run the scenario
 
