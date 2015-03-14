@@ -63,6 +63,7 @@ For our setup, we use wpa_supplicant for wifi. We also use the clear-text passph
 For the next step, you'll need to have your network SSID and either your encrypted passphrase or your key from your WiFi router.
 
 At the command line, type:
+
     sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
 
 Note that the shell has good completion, so you can type "sudo nano /etc/wp{tab}wp{tab}" to get the above if the wpa_supplicant.conf file already exists.
@@ -74,6 +75,7 @@ You'll then type this information in. For example, the default information for o
 When you've entered the required information, hit control-X to exit. You'll be prompted to save, so answer "Y". Just hit enter to save over the old file.
 
 The next step is to edit the /etc/network/interfaces file to add in wlan0. To do that, at the command prompt, type:
+
     sudo nano /etc/network/interfaces
 
 Once edited, your interfaces file should look like this:
@@ -83,6 +85,7 @@ Once edited, your interfaces file should look like this:
 As before, exit nano, saving the file.
 
 Back at the command prompt, type 
+
     sudo reboot
 
 Remember to ignore the recovery login when you see it come up. Login at the normal Linux login.
@@ -90,6 +93,7 @@ Remember to ignore the recovery login when you see it come up. Login at the norm
 ##Identifying the IP Address
 
 Now the easy part! To see the network configuration for your pi, at the command line, type:
+
     ifconfig
 
 If the Pi was able to connect to your WiFi network, you'll see the IP address in the results from that command
